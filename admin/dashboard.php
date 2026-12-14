@@ -1,0 +1,10 @@
+<?php
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config/auth.php';
+admin_requerido();
+$totalProductos = (int)$pdo->query("SELECT COUNT(*) FROM productos")->fetchColumn();
+$productosActivos = (int)$pdo->query("SELECT COUNT(*) FROM productos WHERE activo=1")->fetchColumn();
+$totalPedidos = (int)$pdo->query("SELECT COUNT(*) FROM pedidos")->fetchColumn();
+$pendientes = (int)$pdo->query("SELECT COUNT(*) FROM pedidos WHERE estado='pendiente'")->fetchColumn();
+?>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panel | Productos Naturales</title><link rel="stylesheet" href="../assets/css/style.css"></head><body class="admin-panel"><header class="admin-top"><a class="brand" href="../index.php"><span class="brand-mark">✿</span><span>Productos<span class="brand-green">Naturales</span><small>Administración</small></span></a><div>Hola, <?= htmlspecialchars($_SESSION['admin_nombre']) ?> · <a href="logout.php">Cerrar sesión</a></div></header><main class="admin-content"><span class="eyebrow">CENTRO DE CONTROL</span><h1>Panel administrativo</h1><p>Gestiona el catálogo de tu tienda.</p><section class="stats-grid"><article><small>Productos registrados</small><strong><?= $totalProductos ?></strong></article><article><small>Productos visibles</small><strong><?= $productosActivos ?></strong></article><article><small>Pedidos recibidos</small><strong><?= $totalPedidos ?></strong></article><article><small>Pedidos pendientes</small><strong><?= $pendientes ?></strong></article></section><section class="admin-actions"><a href="productos.php"><span>✿</span><strong>Administrar productos</strong><small>Agregar, editar, ocultar o eliminar productos.</small><b>Entrar →</b></a><a href="../index.php" target="_blank"><span>↗</span><strong>Ver tienda pública</strong><small>Comprueba cómo ven la tienda tus visitantes.</small><b>Abrir tienda →</b></a></section></main></body></html>
