@@ -3,26 +3,38 @@
 Tienda web en PHP + MySQL, preparada para hosting compartido como InfinityFree.
 
 ## Requisitos
-- PHP 8.1 o superior (con PDO MySQL).
+- PHP 8.1 o superior.
 - MySQL/MariaDB.
-- Extensiones PDO y pdo_mysql.
+- Extensiones PDO, pdo_mysql y Fileinfo.
 
 ## Instalación en InfinityFree
-1. Crea una cuenta y un sitio web en InfinityFree.
-2. En el panel, crea una base de datos MySQL.
-3. Abre phpMyAdmin y selecciona la base de datos creada.
-4. Importa el archivo `database.sql`.
-5. Sube todos los archivos del proyecto a `htdocs`.
-6. Edita `config/database.php` y coloca el host, nombre de base de datos, usuario y contraseña que muestra InfinityFree.
-7. Abre tu dominio para comprobar la tienda.
+1. Crea tu sitio web y una base de datos MySQL desde el panel de InfinityFree.
+2. Abre phpMyAdmin, selecciona la base de datos creada e importa `database.sql`.
+3. Sube el contenido del repositorio a la carpeta `htdocs`.
+4. Edita `config/database.php` y reemplaza los valores de ejemplo por el host, nombre de base de datos, usuario y contraseña que proporciona InfinityFree.
+5. Abre `https://tu-dominio/admin/setup.php` para crear el primer administrador. Usa una contraseña única de al menos 10 caracteres.
+6. **Elimina `admin/setup.php` del hosting después de crear el administrador.**
+7. Abre tu dominio para ver la tienda y entra a `/admin/` para administrar productos.
+
+## Funciones disponibles
+- Catálogo público con filtros por categoría.
+- Diseño adaptable a celulares y computadores.
+- Administración con inicio y cierre de sesión.
+- Alta, edición, ocultación y eliminación de productos.
+- Carga de imágenes JPG, PNG y WEBP de hasta 3 MB.
+- Esquema MySQL para administradores, productos y pedidos.
+- Protección CSRF en formularios administrativos y contraseñas con hash seguro.
 
 ## Estructura
 - `index.php`: catálogo público.
+- `admin/`: inicio de sesión, panel y gestión de productos.
 - `config/database.php`: conexión PDO a MySQL.
-- `database.sql`: tablas de administración, productos y pedidos.
+- `config/auth.php`: sesión y protección CSRF.
+- `database.sql`: estructura de la base de datos.
 - `assets/`: estilos y JavaScript.
+- `uploads/`: imágenes de productos.
 
 ## Importante
-- No publiques ni compartas las credenciales reales de MySQL.
-- La conexión está preparada para PDO y consultas parametrizadas.
-- El panel administrativo y el flujo de pedidos se implementarán en la siguiente etapa.
+- No publiques credenciales reales de MySQL.
+- No dejes `admin/setup.php` en el hosting después de crear el primer administrador.
+- El esquema de pedidos está creado; el proceso de compra y la gestión de pedidos todavía no están conectados a la tienda.
