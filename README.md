@@ -11,30 +11,39 @@ Tienda web en PHP + MySQL, preparada para hosting compartido como InfinityFree.
 1. Crea tu sitio web y una base de datos MySQL desde el panel de InfinityFree.
 2. Abre phpMyAdmin, selecciona la base de datos creada e importa `database.sql`.
 3. Sube el contenido del repositorio a la carpeta `htdocs`.
-4. Edita `config/database.php` y reemplaza los valores de ejemplo por el host, nombre de base de datos, usuario y contraseña que proporciona InfinityFree.
-5. Abre `https://tu-dominio/admin/setup.php` para crear el primer administrador. Usa una contraseña única de al menos 10 caracteres.
-6. **Elimina `admin/setup.php` del hosting después de crear el administrador.**
-7. Abre tu dominio para ver la tienda y entra a `/admin/` para administrar productos.
+4. Edita `config/database.php` con los datos de conexión entregados por InfinityFree.
+5. Abre `tudominio.com/admin/setup.php` y crea el administrador inicial.
+6. Elimina `admin/setup.php` del hosting después de crear el administrador.
+7. Entra por `/acceso.php`: es el único acceso para clientes y administradores. Los clientes pueden crear cuenta allí.
 
 ## Funciones disponibles
-- Catálogo público con filtros por categoría.
-- Diseño adaptable a celulares y computadores.
-- Administración con inicio y cierre de sesión.
-- Alta, edición, ocultación y eliminación de productos.
+- Catálogo público con filtros de productos.
+- Diseño responsive blanco y verde.
+- Un solo inicio de sesión para administradores y clientes; el rol se detecta automáticamente.
+- Registro de clientes con nombre, usuario, correo y contraseña.
+- Perfil privado del cliente: cambiar nombre, usuario, correo y dirección de residencia.
+- Preferencias personales de apariencia: color y estilo del perfil.
+- Cambio de contraseña con verificación de contraseña actual.
+- Panel administrativo para crear, editar, ocultar y eliminar productos.
 - Carga de imágenes JPG, PNG y WEBP de hasta 3 MB.
-- Esquema MySQL para administradores, productos y pedidos.
-- Protección CSRF en formularios administrativos y contraseñas con hash seguro.
+- Base de datos con usuarios, administradores, productos y estructura de pedidos.
 
 ## Estructura
-- `index.php`: catálogo público.
-- `admin/`: inicio de sesión, panel y gestión de productos.
-- `config/database.php`: conexión PDO a MySQL.
-- `config/auth.php`: sesión y protección CSRF.
-- `database.sql`: estructura de la base de datos.
-- `assets/`: estilos y JavaScript.
-- `uploads/`: imágenes de productos.
+- `index.php`: tienda pública.
+- `acceso.php`: login y registro unificados.
+- `mi-cuenta.php`: perfil y configuración del cliente.
+- `salir.php`: cierre de sesión.
+- `admin/`: panel administrativo.
+- `config/`: conexión y seguridad de sesiones.
+- `database.sql`: estructura MySQL.
 
-## Importante
-- No publiques credenciales reales de MySQL.
-- No dejes `admin/setup.php` en el hosting después de crear el primer administrador.
-- El esquema de pedidos está creado; el proceso de compra y la gestión de pedidos todavía no están conectados a la tienda.
+## Seguridad y privacidad
+- Las contraseñas se guardan con hash seguro.
+- Los formularios privados validan token CSRF.
+- Los clientes solo pueden editar su propio perfil.
+- La dirección de residencia es un dato privado de la cuenta y no se muestra en el catálogo.
+- No publiques credenciales de base de datos.
+- Elimina `admin/setup.php` después de crear el primer administrador.
+
+## Pendiente
+El historial y el flujo completo de compra/pedidos todavía deben conectarse a la tienda.
