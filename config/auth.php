@@ -3,8 +3,14 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 function admin_requerido(): void {
-    if (empty($_SESSION['admin_id'])) {
-        header('Location: index.php');
+    if (($_SESSION['rol'] ?? '') !== 'admin' || empty($_SESSION['admin_id'])) {
+        header('Location: ../acceso.php');
+        exit;
+    }
+}
+function cliente_requerido(): void {
+    if (($_SESSION['rol'] ?? '') !== 'cliente' || empty($_SESSION['usuario_id'])) {
+        header('Location: acceso.php');
         exit;
     }
 }
