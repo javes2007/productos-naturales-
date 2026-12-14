@@ -17,7 +17,7 @@ function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 <header class="site-header">
   <a class="brand" href="index.php"><span class="brand-mark">✿</span><span>Productos<span class="brand-green">Naturales</span><small>Bienestar en cada elección</small></span></a>
   <nav><a href="#inicio">Inicio</a><a href="#catalogo">Productos</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
-  <a class="header-cta" href="#catalogo">Explorar tienda <span>↗</span></a>
+  <a class="header-cta" href="acceso.php">Mi cuenta <span>↗</span></a>
 </header>
 <main>
 <section class="hero" id="inicio">
@@ -42,6 +42,6 @@ function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 <section class="about" id="nosotros"><div class="about-symbol">✿</div><div><span class="eyebrow">NUESTRA FILOSOFÍA</span><h2>Lo natural también es<br><em>elegir con intención.</em></h2><p>Creemos en el valor de cuidar de ti con productos seleccionados y una atención cercana. Queremos acompañarte en cada paso hacia hábitos más conscientes.</p></div></section>
 <section class="contact" id="contacto"><div><span class="eyebrow">¿PODEMOS AYUDARTE?</span><h2>Estamos aquí para ti.</h2><p>Escríbenos para conocer más sobre nuestros productos.</p></div><a class="btn-light" href="https://wa.me/" target="_blank" rel="noopener">Contáctanos por WhatsApp ↗</a></section>
 </main>
-<footer><a class="brand footer-brand" href="index.php"><span class="brand-mark">✿</span><span>Productos<span class="brand-green">Naturales</span><small>Bienestar en cada elección</small></span></a><p>© <?= date('Y') ?> Productos Naturales. Todos los derechos reservados.</p><a href="admin/">Administración</a></footer>
+<footer><a class="brand footer-brand" href="index.php"><span class="brand-mark">✿</span><span>Productos<span class="brand-green">Naturales</span><small>Bienestar en cada elección</small></span></a><p>© <?= date('Y') ?> Productos Naturales. Todos los derechos reservados.</p><a href="acceso.php">Acceso de usuarios</a></footer>
 <script src="assets/js/main.js"></script>
 </body></html>
