@@ -47,3 +47,17 @@ CREATE TABLE IF NOT EXISTS pedido_detalles (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Los productos y el primer administrador se agregan desde el panel de instalación/administración.
+
+ 
+CREATE TABLE IF NOT EXISTS usuarios (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ nombre VARCHAR(100) NOT NULL,
+ usuario VARCHAR(60) NOT NULL UNIQUE,
+ email VARCHAR(150) NOT NULL UNIQUE,
+ password_hash VARCHAR(255) NOT NULL,
+ direccion VARCHAR(255) DEFAULT NULL,
+ perfil_color ENUM('verde','menta','oliva','tierra') NOT NULL DEFAULT 'verde',
+ perfil_estilo ENUM('clasico','minimalista','natural') NOT NULL DEFAULT 'clasico',
+ creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ actualizado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
