@@ -1,49 +1,54 @@
 # Productos Naturales
 
-Tienda web en PHP + MySQL, preparada para hosting compartido como InfinityFree.
+Tienda web en PHP + MySQL preparada para hosting compartido como InfinityFree.
 
 ## Requisitos
 - PHP 8.1 o superior.
 - MySQL/MariaDB.
 - Extensiones PDO, pdo_mysql y Fileinfo.
+- HTTPS habilitado desde el panel del hosting.
 
-## Instalación en InfinityFree
-1. Crea tu sitio web y una base de datos MySQL desde el panel de InfinityFree.
-2. Abre phpMyAdmin, selecciona la base de datos creada e importa `database.sql`.
-3. Sube el contenido del repositorio a la carpeta `htdocs`.
-4. Edita `config/database.php` con los datos de conexión entregados por InfinityFree.
-5. Abre `tudominio.com/admin/setup.php` y crea el administrador inicial.
-6. Elimina `admin/setup.php` del hosting después de crear el administrador.
-7. Entra por `/acceso.php`: es el único acceso para clientes y administradores. Los clientes pueden crear cuenta allí.
+## Instalación limpia en InfinityFree
+1. Crea tu sitio y una base de datos MySQL desde el panel de InfinityFree.
+2. Abre phpMyAdmin, selecciona la base de datos nueva e importa `database.sql`.
+3. Sube TODO el contenido del repositorio directamente a la carpeta `htdocs`.
+4. Edita `config/database.php` con el host, nombre de base de datos, usuario y contraseña exactos que entrega InfinityFree.
+5. Abre `https://TU-DOMINIO/admin/setup.php` y crea el administrador inicial.
+6. Elimina `admin/setup.php` del servidor después de crear el administrador.
+7. Entra por `/acceso.php` y registra tus productos desde el panel.
 
-## Funciones disponibles
-- Catálogo público con filtros de productos.
-- Diseño responsive blanco y verde.
-- Un solo inicio de sesión para administradores y clientes; el rol se detecta automáticamente.
-- Registro de clientes con nombre, usuario, correo y contraseña.
-- Perfil privado del cliente: cambiar nombre, usuario, correo y dirección de residencia.
-- Preferencias personales de apariencia: color y estilo del perfil.
-- Cambio de contraseña con verificación de contraseña actual.
-- Panel administrativo para crear, editar, ocultar y eliminar productos.
-- Carga de imágenes JPG, PNG y WEBP de hasta 3 MB.
-- Base de datos con usuarios, administradores, productos y estructura de pedidos.
+## Actualizar una instalación anterior
+1. Haz una copia de seguridad de la base de datos desde phpMyAdmin.
+2. Importa `database_actualizacion.sql` en la base de datos existente.
+3. No importes de nuevo `database.sql` sobre una base de datos que ya contiene información.
 
-## Estructura
-- `index.php`: tienda pública.
-- `acceso.php`: login y registro unificados.
-- `mi-cuenta.php`: perfil y configuración del cliente.
-- `salir.php`: cierre de sesión.
-- `admin/`: panel administrativo.
-- `config/`: conexión y seguridad de sesiones.
-- `database.sql`: estructura MySQL.
+## Funciones
+- Catálogo responsive con filtros por categoría.
+- Registro e inicio de sesión unificado.
+- Perfil, dirección y preferencias del cliente.
+- Carrito con cantidades y eliminación de productos.
+- Checkout con datos de entrega y pago contra entrega.
+- Registro del pedido y sus productos en MySQL.
+- Historial de pedidos asociado a la cuenta del cliente.
+- Panel administrativo para productos y gestión de pedidos/estados.
+- Imágenes JPG, PNG y WEBP de máximo 3 MB.
 
-## Seguridad y privacidad
-- Las contraseñas se guardan con hash seguro.
-- Los formularios privados validan token CSRF.
-- Los clientes solo pueden editar su propio perfil.
-- La dirección de residencia es un dato privado de la cuenta y no se muestra en el catálogo.
+## Archivos principales
+- `index.php`: catálogo público.
+- `carrito.php`, `checkout.php`, `pedido-confirmado.php`: compra.
+- `acceso.php`, `mi-cuenta.php`, `salir.php`: cuentas.
+- `admin/`: administración.
+- `config/`: conexión y seguridad.
+- `database.sql`: instalación nueva.
+- `database_actualizacion.sql`: actualización de una base anterior.
+
+## Seguridad
+- Contraseñas con hash seguro.
+- Consultas preparadas PDO y tokens CSRF.
+- Validación de productos y cantidades en servidor.
 - No publiques credenciales de base de datos.
-- Elimina `admin/setup.php` después de crear el primer administrador.
+- Elimina `admin/setup.php` después de crear el administrador.
+- Mantén copias de seguridad de la base de datos.
 
-## Pendiente
-El historial y el flujo completo de compra/pedidos todavía deben conectarse a la tienda.
+## Pendiente para publicar
+El archivo `config/database.php` conserva credenciales de ejemplo. Debes sustituirlas por las credenciales reales de InfinityFree después de crear la base de datos. La tienda utiliza pago contra entrega; no incluye pasarela de pago en línea.
