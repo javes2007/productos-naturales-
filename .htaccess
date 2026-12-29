@@ -1,5 +1,5 @@
 Options -Indexes
-<FilesMatch "^(database\.sql|\.env|\.gitignore)$">
+<FilesMatch "^(database\\.sql|database_actualizacion\\.sql|\\.env|\\.gitignore)$">
   Require all denied
 </FilesMatch>
 <IfModule mod_headers.c>
