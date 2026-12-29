@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/config/auth.php';
 $stmt = $pdo->query("SELECT id, nombre, descripcion, precio, imagen, categoria FROM productos WHERE activo = 1 ORDER BY creado_en DESC");
 $productos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $categorias = array_values(array_unique(array_filter(array_column($productos, 'categoria'))));
@@ -17,7 +18,7 @@ function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 <header class="site-header">
   <a class="brand" href="index.php"><span class="brand-mark">✿</span><span>Productos<span class="brand-green">Naturales</span><small>Bienestar en cada elección</small></span></a>
   <nav><a href="#inicio">Inicio</a><a href="#catalogo">Productos</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
-  <a class="header-cta" href="acceso.php">Mi cuenta <span>↗</span></a>
+  <div style="display:flex;gap:12px;align-items:center"><a class="header-cta" href="carrito.php">Carrito (<?= array_sum($_SESSION['carrito'] ?? []) ?>)</a><a class="header-cta" href="acceso.php">Mi cuenta <span>↗</span></a></div>
 </header>
 <main>
 <section class="hero" id="inicio">
@@ -35,7 +36,7 @@ function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
  <?php if (!$productos): ?><div class="empty-state"><div>✿</div><h3>Pronto tendremos novedades</h3><p>Estamos preparando nuestro catálogo de productos naturales.</p></div><?php endif; ?>
  <?php foreach ($productos as $p): ?><article class="product-card" data-category="<?= e(mb_strtolower($p['categoria'] ?? '')) ?>">
    <div class="product-photo"><?php if ($p['imagen']): ?><img src="uploads/<?= e($p['imagen']) ?>" alt="<?= e($p['nombre']) ?>"><?php else: ?><span>✿</span><?php endif; ?><span class="natural-tag">Natural</span></div>
-   <div class="product-info"><small><?= e($p['categoria'] ?: 'Bienestar') ?></small><h3><?= e($p['nombre']) ?></h3><p><?= e($p['descripcion']) ?></p><div class="product-bottom"><strong>$<?= number_format((float)$p['precio'], 0, ',', '.') ?></strong><a href="https://wa.me/?text=Hola,%20quiero%20información%20sobre%20<?= rawurlencode($p['nombre']) ?>" target="_blank" rel="noopener">Consultar ↗</a></div></div>
+   <div class="product-info"><small><?= e($p['categoria'] ?: 'Bienestar') ?></small><h3><?= e($p['nombre']) ?></h3><p><?= e($p['descripcion']) ?></p><div class="product-bottom"><strong>$<?= number_format((float)$p['precio'], 0, ',', '.') ?></strong><form method="post" action="carrito.php"><input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>"><input type="hidden" name="accion" value="agregar"><input type="hidden" name="producto_id" value="<?= (int)$p['id'] ?>"><input type="hidden" name="cantidad" value="1"><button type="submit">Agregar al carrito +</button></form></div></div>
  </article><?php endforeach; ?>
  </div>
 </section>
