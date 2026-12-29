@@ -20,7 +20,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
    $s->execute([$uid,$nombre,$telefono,$direccion,$notas,$total]);$pedidoId=(int)$pdo->lastInsertId();
    $d=$pdo->prepare("INSERT INTO pedido_detalles (pedido_id,producto_id,nombre_producto,cantidad,precio_unitario) VALUES (?,?,?,?,?)");
    foreach($items as $p)$d->execute([$pedidoId,$p['id'],$p['nombre'],$p['cantidad'],$p['precio']]);
-   $pdo->commit();$_SESSION['carrito']=[];header('Location: pedido-confirmado.php?id='.$pedidoId);exit;
+   $pdo->commit();$_SESSION['carrito']=[];$_SESSION['ultimo_pedido']=$pedidoId;header('Location: pedido-confirmado.php?id='.$pedidoId);exit;
   }catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();$error='No fue posible registrar el pedido. Intenta nuevamente.';}
  }
 }
